@@ -22,6 +22,8 @@ local ensure_installed = {
   "graphql",
   "latex",
   "solidity",
+  "ocaml",
+  "ocaml_interface",
 }
 
 require("nvim-treesitter").install(ensure_installed)
@@ -52,6 +54,7 @@ vim.api.nvim_create_autocmd("FileType", {
     "graphql",
     "tex",
     "solidity",
+    "ocaml",
   },
   callback = function(args)
     vim.treesitter.start(args.buf)

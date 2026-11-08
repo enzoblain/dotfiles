@@ -10,3 +10,6 @@ alias homeserver='cd /Volumes/"Home Server Enzo"/'
 export NARGO_HOME="/Users/enzoblain/.nargo"
 
 export PATH="$PATH:$NARGO_HOME/bin"
+
+# opam (OCaml)
+eval (opam env)

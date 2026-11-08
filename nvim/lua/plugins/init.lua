@@ -46,6 +46,7 @@ return {
         haskell = { "fourmolu" },
         odin = { "odinfmt" },
         julia = { "runic" },
+        ocaml = { "ocamlformat" },
 
         solidity = { "prettier_global" },
       })
