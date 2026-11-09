@@ -1,5 +1,7 @@
 require "nvchad.options"
 
+vim.g.loaded_python3_provider = nil
+
 vim.opt.number = true
 vim.opt.relativenumber = true
 

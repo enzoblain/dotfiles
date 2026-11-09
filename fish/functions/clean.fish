@@ -14,8 +14,6 @@ function clean --description "Clean Rust/npm build artifacts and .DS_Store files
     set -l roots $argv
     test (count $roots) -eq 0; and set roots $HOME
 
-    # target/ next to a Cargo.toml = Rust project (or workspace)
-    # node_modules/ next to a package.json = npm project
     set -l kinds
     set -l dirs
     set -l ds_stores
@@ -46,7 +44,6 @@ function clean --description "Clean Rust/npm build artifacts and .DS_Store files
     end
 
     set -l total_kb 0
-    # Not `seq (count $dirs)`: on macOS `seq 0` counts down to 1 0
     set -l i 0
     for dir in $dirs
         set i (math $i + 1)

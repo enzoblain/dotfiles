@@ -39,8 +39,6 @@
         ("w" "Work" ((agenda "" ((org-agenda-tag-filter-preset (list "+work"))))))
         ))
 
-;;; org-cliplink
-
 (rc/require 'org-cliplink)
 
 (global-set-key (kbd "C-x p i") 'org-cliplink)
@@ -56,8 +54,6 @@
                 (concat "* TODO " url
                         "\n  [[" url "]]"))))))
 (global-set-key (kbd "C-x p t") 'rc/cliplink-task)
-
-;;; org-capture
 
 (setq org-capture-templates
       '(("p" "Capture task" entry (file "~/Documents/Agenda/Tasks.org")

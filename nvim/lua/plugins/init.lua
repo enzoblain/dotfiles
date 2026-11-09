@@ -205,8 +205,17 @@ return {
   },
 
   {
+    "3rd/image.nvim",
+    build = false,
+    opts = {
+      processor = "magick_cli",
+    },
+  },
+
+  {
     "benlubas/molten-nvim",
     version = "^1.0.0",
+    lazy = false,
     dependencies = {
       "3rd/image.nvim",
     },

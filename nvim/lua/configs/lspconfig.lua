@@ -4,7 +4,6 @@ local servers = require "configs.lsp_servers"
 
 vim.lsp.enable(servers)
 
--- OCaml: ocamllsp is provided by opam (not Mason) so it matches the active switch
 vim.lsp.enable "ocamllsp"
 
 vim.api.nvim_create_autocmd("LspAttach", {

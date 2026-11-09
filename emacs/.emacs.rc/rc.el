@@ -1,7 +1,5 @@
 (add-to-list 'package-archives
              '("melpa" . "https://melpa.org/packages/") t)
-;; (add-to-list 'package-archives
-;;              '("melpa-stable" . "https://stable.melpa.org/packages/") t)
 
 (defvar rc/package-contents-refreshed nil)
 
@@ -25,14 +23,12 @@
     (rc/require theme-package)
     (load-theme theme t)))
 
-;; packages
 (rc/require 'dash)
 (require 'dash)
 
 (rc/require 'dash-functional)
 (require 'dash-functional)
 
-;; GUI options (safe for terminal)
 (when (fboundp 'scroll-bar-mode)
   (scroll-bar-mode -1))
 
