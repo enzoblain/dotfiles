@@ -24,6 +24,10 @@ local ensure_installed = {
   "solidity",
   "ocaml",
   "ocaml_interface",
+  "go",
+  "gomod",
+  "gosum",
+  "gowork",
 }
 
 require("nvim-treesitter").install(ensure_installed)
@@ -55,6 +59,10 @@ vim.api.nvim_create_autocmd("FileType", {
     "tex",
     "solidity",
     "ocaml",
+    "go",
+    "gomod",
+    "gosum",
+    "gowork",
   },
   callback = function(args)
     vim.treesitter.start(args.buf)

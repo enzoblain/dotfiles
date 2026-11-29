@@ -23,4 +23,5 @@ return {
   "julials",
   "zls",
   "sqls",
+  "gopls",
 }

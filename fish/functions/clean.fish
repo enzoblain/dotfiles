@@ -15,6 +15,7 @@ function clean --description "Clean build artifacts of your own projects and .DS
         echo "  zig      .zig-cache/ zig-cache/ zig-out/ (build.zig)"
         echo "  c        build/ (CMakeLists.txt, meson.build)      java     target/ (pom.xml), build/ .gradle/ (Gradle)"
         echo "  julia    build/ (make.jl, Documenter docs)         foundry  out/ cache/ (foundry.toml)"
+        echo "  go       build and test cache (via go clean -cache -testcache)"
         echo "A folder that contains files tracked by git is never deleted."
         echo "Also deletes .DS_Store files."
         echo "Skipped: ~/Library, ~/Applications, hidden folders of \$HOME (~/.julia, ~/.cargo, ~/.opam...), .git, .Trash."
@@ -69,6 +70,15 @@ function clean --description "Clean build artifacts of your own projects and .DS
                 set -a kinds xcode
                 set -a artifacts $dd
             end
+
+            # Go keeps its build and test cache outside the projects too.
+            if command -q go
+                set -l gocache (go env GOCACHE)
+                if test -d "$gocache"
+                    set -a kinds go
+                    set -a artifacts $gocache
+                end
+            end
         end
     end
 
@@ -97,6 +107,8 @@ function clean --description "Clean build artifacts of your own projects and .DS
         printf "🧹 %-9s %-10s %s\n" "[$kind]" $size $shown
         if test $kind = rust; and command -q cargo
             cargo clean --quiet --manifest-path (dirname $artifact)/Cargo.toml
+        else if test $kind = go
+            go clean -cache -testcache
         else
             rm -rf $artifact
         end

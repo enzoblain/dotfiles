@@ -47,6 +47,7 @@ return {
         odin = { "odinfmt" },
         julia = { "runic" },
         ocaml = { "ocamlformat" },
+        go = { "gofmt" },
 
         solidity = { "prettier_global" },
       })
