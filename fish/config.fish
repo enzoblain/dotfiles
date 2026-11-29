@@ -12,3 +12,4 @@ export PATH="$PATH:$NARGO_HOME/bin"
 fish_add_path -a ~/.ghcup/bin
 
 eval (opam env)
+set -gx PATH /Users/enzoblain/.bb $PATH
