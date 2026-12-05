@@ -13,15 +13,14 @@ return {
           stdin = true,
         },
 
-        prettier_global = {
-          command = "/opt/homebrew/bin/prettier",
-          args = {
-            "--plugin",
-            "/opt/homebrew/lib/node_modules/prettier-plugin-solidity/dist/index.js",
-            "--stdin-filepath",
-            "$FILENAME",
-          },
+        forge_fmt = {
+          command = vim.fn.expand "~/.foundry/bin/forge",
+          args = { "fmt", "--raw", "-" },
           stdin = true,
+          cwd = function(self, ctx)
+            return require("conform.util").root_file { "foundry.toml" }(self, ctx)
+              or vim.fs.dirname(ctx.filename)
+          end,
         },
       })
 
@@ -49,7 +48,7 @@ return {
         ocaml = { "ocamlformat" },
         go = { "gofmt" },
 
-        solidity = { "prettier_global" },
+        solidity = { "forge_fmt" },
       })
 
       opts.format_on_save = {
