@@ -225,4 +225,32 @@ return {
       vim.g.molten_output_win_max_height = 12
     end,
   },
+
+  {
+    "Julian/lean.nvim",
+    event = { "BufReadPre *.lean", "BufNewFile *.lean" },
+    dependencies = {
+      "neovim/nvim-lspconfig",
+      "nvim-lua/plenary.nvim",
+    },
+    init = function()
+      vim.g.lean_config = { mappings = true }
+    end,
+  },
+
+  {
+    "Treeniks/isabelle-lsp.nvim",
+    branch = "isabelle-language-server",
+    event = { "BufReadPre *.thy", "BufNewFile *.thy" },
+    cond = function()
+      return vim.fn.executable "isabelle" == 1
+    end,
+    dependencies = {
+      "neovim/nvim-lspconfig",
+    },
+    config = function()
+      require("isabelle-lsp").setup {}
+      require("lspconfig").isabelle.setup {}
+    end,
+  },
 }

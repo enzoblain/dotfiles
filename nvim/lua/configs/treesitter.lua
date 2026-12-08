@@ -28,6 +28,7 @@ local ensure_installed = {
   "gomod",
   "gosum",
   "gowork",
+  "tlaplus",
 }
 
 require("nvim-treesitter").install(ensure_installed)
@@ -63,6 +64,7 @@ vim.api.nvim_create_autocmd("FileType", {
     "gomod",
     "gosum",
     "gowork",
+    "tla",
   },
   callback = function(args)
     vim.treesitter.start(args.buf)
