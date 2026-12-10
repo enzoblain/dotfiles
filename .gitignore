@@ -4,3 +4,6 @@
 fish/fish_variables
 cagent/user-uuid
 cagent/.cagent_first_run
+
+mole/clean-list.txt
+raycast/extensions/node_modules
