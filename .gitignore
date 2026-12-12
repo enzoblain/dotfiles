@@ -7,3 +7,7 @@ cagent/.cagent_first_run
 
 mole/clean-list.txt
 raycast/extensions/node_modules
+
+# Secrets
+palabre/
+stellar/
