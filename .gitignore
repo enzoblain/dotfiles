@@ -1,13 +1,19 @@
+# Allowlist: ignore everything, then re-include only what belongs in the dotfiles.
+# A new tool's config (and any secret it writes) stays out until listed here.
+/*
+
+!/.gitignore
+!/README.md
+!/emacs/
+!/fish/
+!/gh/
+!/ghostty/
+!/git/
+!/nvim/
+
+# Inside the kept folders
 .DS_Store
 ._*
-
 fish/fish_variables
-cagent/user-uuid
-cagent/.cagent_first_run
-
-mole/clean-list.txt
-raycast/extensions/node_modules
-
-# Secrets
-palabre/
-stellar/
+# gh writes the auth token here when no keyring is available
+gh/hosts.yml
