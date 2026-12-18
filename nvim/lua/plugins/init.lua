@@ -239,6 +239,12 @@ return {
   },
 
   {
+    -- Coding time, sent to Wakapi on the NAS (api_url in ~/.wakatime.cfg)
+    "wakatime/vim-wakatime",
+    lazy = false,
+  },
+
+  {
     "Treeniks/isabelle-lsp.nvim",
     branch = "isabelle-language-server",
     event = { "BufReadPre *.thy", "BufNewFile *.thy" },
